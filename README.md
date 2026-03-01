@@ -48,6 +48,18 @@ Effectue un audit de sécurité complet du projet courant :
 
 ---
 
+### `/simplify` — Simplification du code
+
+Passe en revue le code modifié (diff courant) et corrige les problèmes de réutilisation, qualité et efficacité — sans ajouter de fonctionnalités ni toucher au code non modifié.
+
+- Réutilisation : code dupliqué, constantes répétées, imports inutiles
+- Qualité : conditions complexes, `else` après `return`, `any` TypeScript, commentaires redondants
+- Efficacité : `filter+map` fusionnables, calculs dans des boucles, `useMemo` manquant, callbacks React inline
+
+**Usage :** `/simplify` après avoir écrit du code pour un passage en revue rapide
+
+---
+
 ### `/bug-fix` — Correction de bugs systématique
 
 Analyse et corrige tous les bugs du projet par ordre de priorité :
@@ -67,6 +79,7 @@ claude-skills/
 ├── README.md
 ├── deploy-gcp.md       → /deploy-gcp
 ├── security-audit.md   → /security-audit
+├── simplify.md         → /simplify
 └── bug-fix.md          → /bug-fix
 ```
 
