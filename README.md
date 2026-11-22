@@ -20,6 +20,12 @@ Ou skill par skill :
 cp claude-skills/deploy-gcp.md ~/.claude/commands/
 ```
 
+Les skills complets (dossier avec scripts et références) vont dans `~/.claude/skills/` :
+
+```bash
+cp -R claude-skills/skills/suivi-failles ~/.claude/skills/
+```
+
 ## Skills disponibles
 
 ### `/deploy-gcp` — Déploiement GCP Cloud Run + IAP
@@ -101,3 +107,18 @@ Description courte.
 ## Format de la réponse
 [Comment structurer la réponse]
 ```
+
+---
+
+### `suivi-failles` — Suivi des failles de sécurité (skill complet)
+
+Audite tous les projets d'un dossier (`~/dev`), trie les failles par exposition réelle et applique les corrections :
+- `npm audit` (dev inclus), `pip-audit`, fin de vie Node, images Docker (utilisateur root)
+- `gitleaks` sur tout l'historique git, sans jamais afficher une valeur de secret
+- Guide de correction : correctif simple, changement majeur, paquet sans correctif, Docker, Python, secret exposé
+- Script `scripts/audit-all.sh` en lecture seule ; corrections toujours sans `--force`
+
+**Usage :** « audit de sécurité de mes projets » (le skill se déclenche seul)
+
+**Prérequis :** `brew install gitleaks`, `uv` pour `pip-audit`. Adapter `OWNER` (identifiant GitHub) et `DEV_DIR` dans le script.
+
